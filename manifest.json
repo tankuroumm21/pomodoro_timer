@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Timer",
+  "version": "1.1",
+  "description": "コンパクトでスタイリッシュなタイマー拡張機能。時間になると通知と音でお知らせします。",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "alarms",
+    "storage",
+    "notifications",
+    "offscreen"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["sound/alarm.mp3"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

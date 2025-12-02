@@ -1,0 +1,280 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 240px;      /* 幅は既存のまま */
+  height: auto;      /* 自動調整 */
+  font-family: sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #333;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.popup-container {
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px; /* 必要最低限の高さ */
+  max-height: 220px; /* 縦に長すぎないよう制限 */
+
+    background-color: #fff;
+    border-radius: 12px; /* 角丸を維持 */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* 影を維持 */
+    text-align: center;
+    width: 100%;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.main-title {
+    color: #4a4a4a;
+    margin: 0;
+    font-size: 1.5em;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    color: #666;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.icon-button:hover {
+    background-color: #eee;
+    color: #333;
+}
+
+.countdown-panel {
+    background-color: #e9f5ff;
+    border-radius: 8px;
+    padding: 15px 0;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.1);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.countdown-display {
+    font-size: 2.5em; /* カウントダウンを大きく表示 */
+    font-weight: 700;
+    color: #007bff;
+    line-height: 1; /* 行の高さを調整 */
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+input[type="number"] {
+    flex-grow: 1;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.9em;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+button:not(.icon-button) {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 15px;
+    font-size: 0.9em;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:not(.icon-button):hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
+}
+
+button:not(.icon-button):active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.hidden {
+    display: none;
+}
+
+/* 設定画面 */
+#settingsView {
+    padding-top: 10px;
+}
+
+#settingsView h2 {
+    font-size: 1.3em;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #4a4a4a;
+    transition: color 0.3s ease;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.setting-item label {
+    font-size: 0.9em;
+    flex-shrink: 0;
+    margin-right: 10px;
+}
+
+.setting-item input[type="number"],
+.setting-item input[type="range"] {
+    flex-grow: 1;
+    max-width: 100px; /* 設定入力フィールドの幅を制限 */
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #ddd;
+    border-radius: 3px;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+}
+
+input[type="range"]:hover {
+    opacity: 1;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #007bff;
+    cursor: pointer;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #007bff;
+    cursor: pointer;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.3);
+}
+
+
+/* ダークモード対応 */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #212121;
+        color: #e0e0e0;
+    }
+
+    .popup-container {
+        background-color: #333333;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .main-title {
+        color: #e0e0e0;
+    }
+
+    .icon-button {
+        color: #aaa;
+    }
+
+    .icon-button:hover {
+        background-color: #444;
+        color: #eee;
+    }
+
+    .countdown-panel {
+        background-color: #3b4c5d;
+        box-shadow: 0 2px 4px rgba(100, 181, 246, 0.1);
+    }
+
+    .countdown-display {
+        color: #64b5f6;
+    }
+
+    input[type="number"] {
+        background-color: #424242;
+        border-color: #555;
+        color: #e0e0e0;
+    }
+
+    input[type="number"]:focus {
+        border-color: #64b5f6;
+        box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.2);
+    }
+
+    button:not(.icon-button) {
+        background-color: #64b5f6;
+    }
+
+    button:not(.icon-button):hover {
+        background-color: #42a5f5;
+        box-shadow: 0 2px 4px rgba(100, 181, 246, 0.2);
+    }
+
+    #settingsView h2 {
+        color: #e0e0e0;
+    }
+
+    input[type="range"] {
+        background: #555;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+        background: #64b5f6;
+        box-shadow: 0 0 0 2px rgba(100, 181, 246, 0.3);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+        background: #64b5f6;
+        box-shadow: 0 0 0 2px rgba(100, 181, 246, 0.3);
+    }
+}
